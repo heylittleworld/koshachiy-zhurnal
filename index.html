@@ -471,6 +471,10 @@ a.btn{text-decoration:none;display:inline-block}
 .it-d{font-style:normal;font-size:12px;font-weight:600;margin-left:4px;color:var(--muted)}
 .it-d.up{color:var(--grn)}.it-d.dn{color:var(--red)}
 .it-link{border:none;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--acc);text-align:left}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.sec-h h2{flex:1}
+.sec-a{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:6px 4px;cursor:pointer;white-space:nowrap}
+.cat-docs .doc{margin-bottom:8px}
+.lab-new{width:100%;margin:2px 0 12px}
 .ro{color:var(--amb);font-size:13px;padding:10px 14px;border-radius:16px;margin:12px 0}
 </style>
 </head>
@@ -889,19 +893,17 @@ function lastOf(cid,type){var l=null;S.entries.forEach(function(e){if(e.catId===
 function careCell(c,type){
   var r=reminders(c.id).filter(function(x){return x.type===type})[0];
   if(!r)return'<span class="cell none">нет записей</span>';
-  var cls=r.days<=0?"red":r.days<=7?"amb":"grn";
-  return'<span class="cell'+(r.days<=0?" red":"")+'"><i class="sd '+cls+'"></i>'+(r.days<0?"просрочено":"до "+fmtShort(r.due))+'</span>';
+  return'<span class="cell">'+pd(r.due).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit"})+'</span>';
 }
 function dashboard(rs){
   var t=today(),over=0,week=0,month=0,thisM=0,ym=t.slice(0,7);
-  rs.forEach(function(r){if(r.days<=0)over++;else if(r.days<=7)week++;if(r.days<=30)month++});
+  rs.forEach(function(r){if(r.days<=0)over++;else if(r.days<=7)week++;if(r.days>=0&&r.days<=30)month++});
   S.entries.forEach(function(e){if(e.date.slice(0,7)===ym)thisM++});
-  var head=over?over+" "+plural(over,["дело просрочено","дела просрочены","дел просрочено"]):week?week+" "+plural(week,["дело","дела","дела"])+" на этой неделе":"Всё под контролем";
-  if(week&&!over&&week>4)head=week+" дел на этой неделе";
-  var nx=rs.filter(function(r){return r.days>0})[0];
-  var p=over?"Загляните в список ниже: там отмечено красным.":nx?"Ближайшее: "+TYPES[nx.type].l.toLowerCase()+" · "+nx.cat.name+" · "+pd(nx.due).toLocaleDateString("ru-RU",{day:"numeric",month:"long"}):"Добавьте прививки и обработки, и здесь появятся сроки.";
-  var h='<div class="dash"><div class="sum2"><div class="d">Сводка на '+pd(t).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})+'</div><div class="h">'+esc(head)+(over||week?'':' ✓')+'</div><div class="p">'+esc(p)+'</div>'+
-    '<div class="kp"><div><b>'+S.cats.length+'</b><span>'+plural(S.cats.length,["кот","кота","котов"])+'</span></div><div><b>'+month+'</b><span>дел за 30 дней</span></div><div><b>'+thisM+'</b><span>'+plural(thisM,["запись","записи","записей"])+' в этом месяце</span></div></div></div>';
+  var nx=rs.filter(function(r){return r.days>=0})[0];
+  var head=nx?TYPES[nx.type].l+" · "+rs.filter(function(r){return r.due===nx.due&&r.type===nx.type}).map(function(r){return r.cat.name}).join(" и "):"Планов пока нет";
+  var p=nx?"Следующее дело по плану, "+pd(nx.due).toLocaleDateString("ru-RU",{day:"numeric",month:"long"}):"Добавьте прививки и обработки, и здесь появятся даты.";
+  var h='<div class="dash"><div class="sum2"><div class="d">Сводка на '+pd(t).toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})+'</div><div class="h">'+esc(head)+'</div><div class="p">'+esc(p)+'</div>'+
+    '<div class="kp"><div><b>'+S.cats.length+'</b><span>'+plural(S.cats.length,["кот","кота","котов"])+'</span></div><div><b>'+month+'</b><span>дел в ближайшие 30 дней</span></div><div><b>'+thisM+'</b><span>'+plural(thisM,["запись","записи","записей"])+' в этом месяце</span></div></div></div>';
 
   h+=todayMeds("all");
   h+='<h2>Праздники</h2>'+celebCard(S.cats);
@@ -933,12 +935,13 @@ function dashboard(rs){
     h+='</div>';
   }
 
-  /* ближайшие дела */
+  /* ближайшие дела: только то, что впереди */
+  rs=rs.filter(function(r){return r.days>=0});
   h+='<h2>Ближайшие дела</h2><div class="dcard">';
-  if(!rs.length)h+='<div class="hint" style="margin:0">Пока нечего напоминать.</div>';
+  if(!rs.length)h+='<div class="hint" style="margin:0">Впереди пока ничего не запланировано.</div>';
   var lim=ui.more?rs.length:5;
   rs.slice(0,lim).forEach(function(r){var T=TYPES[r.type],c=r.cat;
-    h+='<button class="mini-rem" data-repeat="'+r.last.id+'"><span class="ic">'+T.e+'<span class="mini" style="'+faceStyle(c)+'">'+face(c)+'</span></span><span class="t"><b>'+esc(T.l)+' · '+esc(c.name)+'</b><span>'+fmt(r.due)+'</span></span>'+dueBadge(r.days)+'</button>'});
+    h+='<button class="mini-rem" data-repeat="'+r.last.id+'"><span class="ic">'+T.e+'<span class="mini" style="'+faceStyle(c)+'">'+face(c)+'</span></span><span class="t"><b>'+esc(T.l)+' · '+esc(c.name)+'</b><span>'+fmt(r.due)+(r.last.title?' · '+esc(r.last.title):'')+'</span></span></button>'});
   if(rs.length>5)h+='<button class="more" data-act="morerem">'+(ui.more?"Свернуть":"Показать все ("+rs.length+")")+'</button>';
   h+='</div>';
   if(rs.length&&!readOnly)h+='<div class="hint">Нажмите на дело, когда сделаете: откроется новая запись с тем же препаратом.</div>';
@@ -949,7 +952,7 @@ function dashboard(rs){
 var CARE=["vacc","fleas","worms","claws","vet"];
 function dmy(d){return pd(d).toLocaleDateString("ru-RU")}
 function miniAvs(cs){return'<span class="cr-av">'+cs.map(function(c){return c?'<span style="'+faceStyle(c)+'">'+face(c)+'</span>':''}).join("")+'</span>'}
-function careView(sel){
+function careView(sel,lim){
   var ids=sel==="all"?S.cats.map(function(c){return c.id}):[sel],h='';
   CARE.forEach(function(k){
     var T=TYPES[k],g={},rows=[];
@@ -965,13 +968,14 @@ function careView(sel){
       st='последний раз '+dmy(last);
       if(nk.length===1)st+=' · следующий '+dmy(nk[0]);
       else if(nk.length>1)st+=' · следующий: '+nk.map(function(d){return nx[d].join(" и ")+' '+dmy(d)}).join(", ");
-      if(rs.length){var m=rs.reduce(function(a,b){return a.days<b.days?a:b});badge=dueBadge(m.days)}
+      if(rs.length&&!lim){var m=rs.reduce(function(a,b){return a.days<b.days?a:b});badge=dueBadge(m.days)}
     }
     h+='<div class="care-s"><div class="care-h"><span class="tile">'+T.e+'</span><div class="t"><b>'+esc(k==="vacc"?"Прививки":T.l)+'</b><span>'+(st||'записей пока нет')+'</span></div>'+badge+'</div>';
     if(rows.length){
       h+='<div class="care-tb"><div class="care-hd"><span>Дата</span><span>'+(k==="vet"?"Клиника, причина":k==="claws"?"Заметка":"Препарат")+'</span><span>'+(sel==="all"&&S.cats.length>1?"Кому":"")+'</span></div>';
-      rows.forEach(function(r){h+='<button class="care-r" data-edit="'+r.ids[0]+'"><span class="cr-d">'+dmy(r.date)+'</span><span class="cr-t">'+(r.title?esc(r.title):'<i>—</i>')+(r.note?'<small>'+esc(r.note)+'</small>':'')+'</span>'+(sel==="all"&&S.cats.length>1?miniAvs(r.cats):'<span></span>')+'</button>'});
+      (lim?rows.slice(0,lim):rows).forEach(function(r){h+='<button class="care-r" data-edit="'+r.ids[0]+'"><span class="cr-d">'+dmy(r.date)+'</span><span class="cr-t">'+(r.title?esc(r.title):'<i>—</i>')+(r.note?'<small>'+esc(r.note)+'</small>':'')+'</span>'+(sel==="all"&&S.cats.length>1?miniAvs(r.cats):'<span></span>')+'</button>'});
       h+='</div>';
+      if(lim&&rows.length>lim)h+='<button class="care-add" data-view="care">Ещё '+(rows.length-lim)+' · вся история</button>';
     }
     if(!readOnly)h+='<button class="care-add" data-act="addcare" data-t="'+k+'">＋ Добавить</button>';
     h+='</div>';
@@ -1096,7 +1100,7 @@ function indicatorsView(sel){
   var ids=selIds(sel),docs=labDocs(ids).sort(function(a,b){return a.date<b.date?-1:1}),map={},order=[];
   docs.forEach(function(d){d.labs.forEach(function(r){var k=indKey(r);if(!k)return;if(!map[k]){map[k]={k:k,g:r.g||"",n:r.n||r.c,c:r.c,last:{},cnt:0};order.push(k)}var m=map[k];m.cnt++;d.cats.forEach(function(cid){if(ids.indexOf(cid)>=0)m.last[cid]={r:r,d:d.date}})})});
   if(!order.length)return'<div class="empty">Показателей пока нет. Откройте документ с анализами и нажмите «✏️ Показатели».</div>';
-  var h='<div class="hint" style="margin:0 6px 10px">Последнее значение каждого показателя. Нажмите на строку, чтобы увидеть, как он менялся. Нормы взяты с бланков лаборатории.</div><div class="lt">',g=null;
+  var h=(readOnly?'':'<button class="btn pri lab-new" data-act="newlab">＋ Ввести анализ</button>')+'<div class="hint" style="margin:0 6px 10px">Последнее значение каждого показателя. Нажмите на строку, чтобы увидеть, как он менялся. Нормы взяты с бланков лаборатории.</div><div class="lt">',g=null;
   order.forEach(function(k){var m=map[k];
     if(m.g!==g){g=m.g;if(g)h+='<div class="lt-g">'+esc(g)+'</div>'}
     var cells=Object.keys(m.last).map(function(cid){var x=m.last[cid],c=cat(cid),f=labFlag(x.r);return'<span class="lt-v">'+(ids.length>1&&c?'<span class="cr-av" style="margin-right:4px"><span style="'+faceStyle(c)+'">'+face(c)+'</span></span>':'')+flagHtml(f)+labVal(x.r)+(x.r.u?' <small>'+esc(x.r.u)+'</small>':'')+'</span>'}).join("");
@@ -1116,31 +1120,93 @@ function indHistory(key,sel){
   if(S2.length>1)h+='<div class="legend">'+S2.map(function(s){return'<span><i style="background:'+s.col+'"></i>'+esc(s.name)+'</span>'}).join("")+'</div>';
   h+=wChart(S2,true,{unit:last.u||"",band:{lo:last.lo,hi:last.hi},noRange:true,empty:"Пока одно измерение. Когда появится следующий анализ, здесь будет график.",hint:"Проведите пальцем по графику, чтобы увидеть значение. Зелёная полоса — норма по бланку."});
   h+='<div class="wtab">';rows.slice().reverse().forEach(function(x){var f=labFlag(x.r);h+='<button class="wt-r lt-row" data-doc="'+x.doc.id+'"><span>'+dmy(x.d)+'</span>'+(ids.length>1?'<span>'+esc(x.c.name)+'</span>':'')+'<span><b>'+flagHtml(f)+labVal(x.r)+'</b>'+(x.r.u?' <small>'+esc(x.r.u)+'</small>':'')+'</span></button>'});h+='</div>';
-  h+='<p class="hint">Журнал только сравнивает число с нормой с бланка. Что значит отклонение, решает ветеринар.</p><div class="actions"><span class="sp"></span><button class="btn pri" data-x>Готово</button></div>';
+  h+='<p class="hint">Журнал только сравнивает число с нормой с бланка. Что значит отклонение, решает ветеринар.</p><div class="actions">'+(readOnly?'':'<button class="btn" data-addv>＋ Новое значение</button>')+'<span class="sp"></span><button class="btn pri" data-x>Готово</button></div>';
   openModal(h,function(m){m.querySelector("[data-x]").onclick=closeModal;
+    var av=m.querySelector("[data-addv]");if(av)av.onclick=function(){closeModal();addValue(last,ids,function(){indHistory(key,sel)})};
     m.addEventListener("click",function(ev){var b=ev.target.closest("[data-doc]");if(!b)return;var dc=(S.docs||[]).filter(function(x){return x.id===b.dataset.doc})[0];if(dc){closeModal();docForm(dc)}})});
 }
+function knownInds(){
+  var m={};(S.docs||[]).filter(function(d){return d.labs&&d.labs.length}).sort(function(a,b){return a.date<b.date?-1:1}).forEach(function(d){d.labs.forEach(function(r){var k=indKey(r);if(k)m[k]=r})});
+  return Object.keys(m).map(function(k){return m[k]});
+}
+function findKnown(q){q=String(q||"").trim().toLowerCase();if(!q)return null;var l=knownInds();
+  return l.filter(function(r){return(r.n||"").toLowerCase()===q||(r.c||"").toLowerCase()===q})[0]||null}
+function labDatalist(){return'<datalist id="labnames">'+knownInds().map(function(r){return'<option value="'+esc(r.n||r.c)+'">'+esc((r.c?r.c+' · ':'')+(r.u||'')+(labRef(r)?' · '+labRef(r):''))+'</option>'}).join("")+'</datalist>'}
 function parseNorm(s){s=String(s||"").replace(/,/g,".").trim();var m;
   if((m=/^([\d.]+)\s*[-–—]\s*([\d.]+)/.exec(s)))return{lo:+m[1],hi:+m[2]};
   if((m=/^(?:≤|<=|<|до)\s*([\d.]+)/i.exec(s)))return{lo:null,hi:+m[1]};
   if((m=/^(?:≥|>=|>|от)\s*([\d.]+)/i.exec(s)))return{lo:+m[1],hi:null};
   return{lo:null,hi:null}}
+function newLab(){
+  var sel={};if(ui.sel!=="all")sel[ui.sel]=1;else if(S.cats.length===1)sel[S.cats[0].id]=1;
+  var chips=S.cats.map(function(k){return'<button class="ty'+(sel[k.id]?" on":"")+'" data-pc="'+k.id+'"><span class="e"><span class="pcav" style="'+faceStyle(k)+'">'+face(k)+'</span></span>'+esc(k.name)+'</button>'}).join("");
+  openModal('<h3>Новый анализ</h3><label class="fl" style="margin-top:0">Чей</label><div class="types">'+chips+'</div>'+
+    '<div class="row"><div><label class="fl">Дата</label><input class="in" type="date" id="nd" value="'+today()+'"></div></div>'+
+    '<label class="fl">Название</label><input class="in" id="nt" placeholder="Например: Биохимия крови">'+
+    '<p class="hint">Дальше откроется список показателей. Фото бланка можно прикрепить потом, открыв этот анализ.</p><div class="hint" id="nerr" style="color:var(--red)"></div>'+
+    '<div class="actions"><span class="sp"></span><button class="btn" data-x>Отмена</button><button class="btn pri" data-ok>Дальше</button></div>',
+  function(m){
+    m.querySelectorAll("[data-pc]").forEach(function(b){b.onclick=function(){var id=b.dataset.pc;if(sel[id])delete sel[id];else sel[id]=1;b.classList.toggle("on",!!sel[id])}});
+    m.querySelector("[data-x]").onclick=closeModal;
+    m.querySelector("[data-ok]").onclick=function(){
+      var cats=S.cats.map(function(k){return k.id}).filter(function(id){return sel[id]}),date=m.querySelector("#nd").value;
+      if(!cats.length){m.querySelector("#nerr").textContent="Отметьте, чей это анализ.";return}
+      if(!date){m.querySelector("#nerr").textContent="Укажите дату.";return}
+      var nd={id:uid(),kind:"lab",title:m.querySelector("#nt").value.trim()||"Анализы",date:date,cats:cats,note:"",labs:[],t:Date.now()};
+      S.docs=S.docs||[];S.docs.push(nd);closeModal();ui.view="docs";commit();setTimeout(function(){labEditor(nd)},300);
+    };
+  });
+}
+function addValue(r,ids,after){
+  var cands=S.cats.filter(function(c){return ids.indexOf(c.id)>=0}),sel={},rk=indKey(r);
+  var has=cands.filter(function(c){return(S.docs||[]).some(function(d){return d.cats.indexOf(c.id)>=0&&(d.labs||[]).some(function(x){return indKey(x)===rk})})});
+  if(cands.length===1)sel[cands[0].id]=1;else if(ui.sel!=="all"&&ids.indexOf(ui.sel)>=0)sel[ui.sel]=1;else if(has.length===1)sel[has[0].id]=1;
+  var chips=cands.map(function(k){return'<button class="ty'+(sel[k.id]?" on":"")+'" data-pc="'+k.id+'"><span class="e"><span class="pcav" style="'+faceStyle(k)+'">'+face(k)+'</span></span>'+esc(k.name)+'</button>'}).join("");
+  openModal('<h3>'+esc(r.n||r.c)+'</h3><p class="hint" style="margin:-8px 0 8px">'+(r.c&&r.n?esc(r.c)+' · ':'')+(r.u?esc(r.u)+' · ':'')+(labRef(r)?'норма '+esc(labRef(r)):'')+'</p>'+
+    (cands.length>1?'<label class="fl">Чей</label><div class="types">'+chips+'</div>':'')+
+    '<div class="row"><div><label class="fl">Дата</label><input class="in" type="date" id="vd" value="'+today()+'"></div><div><label class="fl">Значение'+(r.u?', '+esc(r.u):'')+'</label><input class="in" id="vv" inputmode="decimal" placeholder="Число"></div></div>'+
+    '<label class="fl">Норма</label><input class="in" id="vn" value="'+esc(labRef(r))+'" placeholder="39–145, ≤ 25 или ≥ 2">'+
+    '<p class="hint">Если в этот день у кота уже есть анализ, значение добавится в него. Иначе появится новый документ «Анализы».</p><div class="hint" id="verr" style="color:var(--red)"></div>'+
+    '<div class="actions"><span class="sp"></span><button class="btn" data-x>Отмена</button><button class="btn pri" data-ok>Сохранить</button></div>',
+  function(m){
+    m.querySelectorAll("[data-pc]").forEach(function(b){b.onclick=function(){var id=b.dataset.pc;if(sel[id])delete sel[id];else sel[id]=1;b.classList.toggle("on",!!sel[id])}});
+    m.querySelector("[data-x]").onclick=closeModal;
+    setTimeout(function(){var v=m.querySelector("#vv");if(v)v.focus()},120);
+    m.querySelector("[data-ok]").onclick=function(){
+      var cats=cands.map(function(k){return k.id}).filter(function(id){return sel[id]}),date=m.querySelector("#vd").value,t=m.querySelector("#vv").value.trim(),E=m.querySelector("#verr");
+      if(!cats.length){E.textContent="Отметьте кота.";return}
+      if(!date){E.textContent="Укажите дату.";return}
+      var v=parseFloat(t.replace(",",".").replace(/^[≤<≥>]\s*/,""));if(!t||isNaN(v)){E.textContent="Впишите число.";return}
+      var nm=parseNorm(m.querySelector("#vn").value),row={g:r.g||"",c:r.c||"",n:r.n||"",t:t,v:v,u:r.u||"",lo:nm.lo,hi:nm.hi};
+      S.docs=S.docs||[];
+      cats.forEach(function(cid){
+        var d=S.docs.filter(function(x){return x.kind==="lab"&&x.date===date&&x.cats.length===1&&x.cats[0]===cid})[0];
+        if(!d){d={id:uid(),kind:"lab",title:"Анализы",date:date,cats:[cid],note:"",labs:[],t:Date.now()};S.docs.push(d)}
+        d.labs=d.labs||[];var k=indKey(row),i=-1;d.labs.forEach(function(x,j){if(indKey(x)===k)i=j});
+        if(i>=0)d.labs[i]=JSON.parse(JSON.stringify(row));else d.labs.push(JSON.parse(JSON.stringify(row)));
+      });
+      closeModal();commit();if(after)setTimeout(after,300);
+    };
+  });
+}
 function labEditor(d){
-  var rows=(d.labs||[]).map(function(r){return JSON.parse(JSON.stringify(r))});
+  var rows=(d.labs||[]).map(function(r){return JSON.parse(JSON.stringify(r))}),fresh=!rows.length;
+  if(fresh)rows.push({g:"",n:"",c:"",t:"",u:"",lo:null,hi:null});
   function rowHtml(r,i){return'<div class="le-r" data-i="'+i+'"><div class="row"><div style="flex:2"><input class="in" data-f="n" value="'+esc(r.n||"")+'" placeholder="Название, напр. Креатинин"></div><div style="flex:1"><input class="in" data-f="c" value="'+esc(r.c||"")+'" placeholder="Код: CRE"></div></div>'+
     '<div class="row" style="margin-top:6px"><div><input class="in" data-f="t" value="'+esc(r.t!=null?r.t:nf(r.v))+'" placeholder="Значение" inputmode="decimal"></div><div><input class="in" data-f="u" value="'+esc(r.u||"")+'" placeholder="Ед."></div><div><input class="in" data-f="ref" value="'+esc(labRef(r))+'" placeholder="Норма 39–145"></div><button class="le-x" data-del="'+i+'" aria-label="Удалить">×</button></div></div>'}
   function body(){
     var prev=labDocs(d.cats).filter(function(x){return x.id!==d.id}).sort(function(a,b){return a.date<b.date?1:-1})[0];
     return'<h3>Показатели</h3><p class="hint" style="margin:-8px 0 12px">Норму пишите как на бланке: «39–145», «≤ 25» или «≥ 2». Значение можно с запятой.</p>'+
-      (!rows.length&&prev?'<button class="btn" data-copy style="width:100%;margin-bottom:10px">Взять список из анализа '+dmy(prev.date)+'</button>':'')+
-      '<div id="le">'+rows.map(rowHtml).join("")+'</div><button class="btn" data-add style="width:100%;margin-top:8px">＋ Показатель</button>'+
+      (fresh&&prev?'<button class="btn" data-copy style="width:100%;margin-bottom:10px">Взять список из анализа '+dmy(prev.date)+'</button>':'')+
+      labDatalist()+'<div id="le">'+rows.map(rowHtml).join("")+'</div><button class="btn" data-add style="width:100%;margin-top:8px">＋ Показатель</button>'+
       '<div class="actions"><span class="sp"></span><button class="btn" data-x>Отмена</button><button class="btn pri" data-ok>Сохранить</button></div>'}
   openModal(body(),function m0(m){
     function read(){m.querySelectorAll(".le-r").forEach(function(el){var r=rows[+el.dataset.i];el.querySelectorAll("[data-f]").forEach(function(i){r["_"+i.dataset.f]=i.value})})}
     function bind(){
       m.querySelector("[data-x]").onclick=closeModal;
-      var cp=m.querySelector("[data-copy]");if(cp)cp.onclick=function(){var prev=labDocs(d.cats).filter(function(x){return x.id!==d.id}).sort(function(a,b){return a.date<b.date?1:-1})[0];rows=prev.labs.map(function(r){return{g:r.g,c:r.c,n:r.n,u:r.u,lo:r.lo,hi:r.hi,t:"",v:null}});m.innerHTML=body();bind()};
-      m.querySelector("[data-add]").onclick=function(){read();rows.forEach(apply);rows.push({g:rows.length?rows[rows.length-1].g:"",n:"",c:"",t:"",u:"",lo:null,hi:null});m.innerHTML=body();bind();var l=m.querySelectorAll(".le-r");if(l.length)l[l.length-1].querySelector("input").focus()};
+      m.querySelectorAll('.le-r [data-f="n"]').forEach(function(inp){inp.setAttribute("list","labnames");inp.setAttribute("autocomplete","off");inp.addEventListener("change",function(){var k=findKnown(inp.value);if(!k)return;var row=inp.closest(".le-r");function put(f,v){var el=row.querySelector('[data-f="'+f+'"]');if(el&&!el.value)el.value=v}inp.value=k.n||inp.value;put("c",k.c||"");put("u",k.u||"");put("ref",labRef(k));var t=row.querySelector('[data-f="t"]');if(t&&!t.value)t.focus()})});
+      var cp=m.querySelector("[data-copy]");if(cp)cp.onclick=function(){fresh=false;var prev=labDocs(d.cats).filter(function(x){return x.id!==d.id}).sort(function(a,b){return a.date<b.date?1:-1})[0];rows=prev.labs.map(function(r){return{g:r.g,c:r.c,n:r.n,u:r.u,lo:r.lo,hi:r.hi,t:"",v:null}});m.innerHTML=body();bind()};
+      m.querySelector("[data-add]").onclick=function(){fresh=false;read();rows.forEach(apply);rows.push({g:rows.length?rows[rows.length-1].g:"",n:"",c:"",t:"",u:"",lo:null,hi:null});m.innerHTML=body();bind();var l=m.querySelectorAll(".le-r");if(l.length)l[l.length-1].querySelector("input").focus()};
       m.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){read();rows.forEach(apply);rows.splice(+b.dataset.del,1);m.innerHTML=body();bind()}});
       m.querySelector("[data-ok]").onclick=function(){read();rows.forEach(apply);d.labs=rows.filter(function(r){return(r.n||r.c)&&r.t!==""}).map(function(r){return{g:r.g||"",c:r.c||"",n:r.n||"",t:r.t,v:r.v,u:r.u||"",lo:r.lo,hi:r.hi}});closeModal();commit()};
     }
@@ -1151,10 +1217,12 @@ function labEditor(d){
 
 function docsList(sel){return(S.docs||[]).filter(function(d){return(!d.a||urlCache[d.a])&&(sel==="all"||d.cats.indexOf(sel)>=0)&&(ui.dk==null||ui.dk==="all"||ui.dk==="ind"||d.kind===ui.dk)}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:(b.t||0)-(a.t||0)})}
 function docThumb(d){if(!d.a||!urlCache[d.a])return'<span style="font-size:24px">'+dkind(d.kind)[2]+'</span>';return isImg(d)?'<img src="'+esc(urlCache[d.a])+'" alt="" loading="lazy">':'<span class="pdf">'+(/pdf/.test(d.mime||"")?"PDF":"FILE")+'</span>'}
+function docRow(d,sel){var K=dkind(d.kind),n=(d.labs||[]).length,o=labOut(d);
+  return'<button class="doc" data-doc="'+d.id+'"><span class="doc-th">'+docThumb(d)+'</span><span class="t"><b>'+esc(d.title||K[1])+'</b><span>'+K[2]+' '+esc(K[1])+' · '+dmy(d.date)+'</span>'+(n?'<small>'+n+' '+plural(n,["показатель","показателя","показателей"])+(o?' · <em class="out-n">'+o+' вне нормы</em>':' · всё в норме')+'</small>':d.note?'<small>'+esc(d.note)+'</small>':'')+'</span>'+(sel==="all"&&S.cats.length>1?miniAvs(d.cats.map(cat).filter(Boolean)):'')+'</button>'}
 function docsView(sel){
   var all=(S.docs||[]).filter(function(d){return(!d.a||urlCache[d.a])&&(sel==="all"||d.cats.indexOf(sel)>=0)});
   var h='';
-  if(!all.length)return'<div class="empty" style="margin-top:14px">Здесь будут анализы, рентген, УЗИ и заключения врачей. Можно добавить PDF или фото документа, отметить, чей он и от какого числа. У анализов можно выписать показатели и смотреть, как они меняются.</div>'+(readOnly?'':'<div style="margin-top:12px"><button class="btn pri" data-act="adddoc">＋ Добавить документ</button></div>');
+  if(!all.length)return'<div class="empty" style="margin-top:14px">Здесь будут анализы, рентген, УЗИ и заключения врачей. Можно добавить PDF или фото документа, отметить, чей он и от какого числа. У анализов можно выписать показатели и смотреть, как они меняются.</div>'+(readOnly?'':'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="adddoc">＋ Добавить документ</button><button class="btn" data-act="newlab">＋ Ввести анализ</button></div>');
   var kinds={},hasLabs=all.some(function(d){return d.labs&&d.labs.length});all.forEach(function(d){kinds[d.kind]=1});
   h+='<div class="filters" style="margin-top:14px"><button class="f'+(!ui.dk||ui.dk==="all"?" on":"")+'" data-dk="all">Все</button>'+(hasLabs?'<button class="f'+(ui.dk==="ind"?" on":"")+'" data-dk="ind">📈 Показатели</button>':'');
   DKINDS.forEach(function(k){if(kinds[k[0]])h+='<button class="f'+(ui.dk===k[0]?" on":"")+'" data-dk="'+k[0]+'">'+k[2]+' '+k[1]+'</button>'});
@@ -1163,7 +1231,7 @@ function docsView(sel){
   var ds=docsList(sel),lastY="";
   ds.forEach(function(d){var y=d.date.slice(0,4),K=dkind(d.kind),n=(d.labs||[]).length,o=labOut(d);
     if(y!==lastY){h+='<div class="month">'+y+'</div>';lastY=y}
-    h+='<button class="doc" data-doc="'+d.id+'"><span class="doc-th">'+docThumb(d)+'</span><span class="t"><b>'+esc(d.title||K[1])+'</b><span>'+K[2]+' '+esc(K[1])+' · '+dmy(d.date)+'</span>'+(n?'<small>'+n+' '+plural(n,["показатель","показателя","показателей"])+(o?' · <em class="out-n">'+o+' вне нормы</em>':' · всё в норме')+'</small>':d.note?'<small>'+esc(d.note)+'</small>':'')+'</span>'+(sel==="all"&&S.cats.length>1?miniAvs(d.cats.map(cat).filter(Boolean)):'')+'</button>'});
+    h+=docRow(d,sel)});
   if(!ds.length)h+='<div class="empty">В этой категории пока пусто.</div>';
   h+='<div class="hint">Файлы документов хранятся на телефоне'+(SYN.hh?' и в общем журнале на сервере':' и в резервную копию не входят')+'. Оригиналы бумажных документов лучше тоже сохранить.</div>';
   return h;
@@ -1397,6 +1465,25 @@ function remRow(r,showCat){
   var T=TYPES[r.type],c=r.cat;
   return'<button class="rem" data-repeat="'+r.last.id+'"><span class="tile">'+T.e+(showCat?'<span class="mini" style="'+faceStyle(c)+'">'+face(c)+'</span>':'')+'</span><div class="t"><b>'+esc(T.l)+(showCat?' · '+esc(c.name):'')+'</b><span>'+fmt(r.due)+(r.last.title?' · '+esc(r.last.title):'')+'</span></div>'+dueBadge(r.days)+'</button>';
 }
+/* карточка кота: вся история в одном месте */
+function secH(t,view,n){return'<div class="sec-h"><h2>'+t+'</h2>'+(view?'<button class="sec-a" data-view="'+view+'">'+(n?'Все ('+n+')':'Открыть')+' ›</button>':'')+'</div>'}
+function catHistory(c){
+  var h='';
+  h+=secH("Прививки, обработки, врач","care")+careView(c.id,3);
+  var cs=(S.courses||[]).filter(function(x){return courseFor(x,c.id)&&courseState(x)!=="active"}).sort(function(a,b){return a.start<b.start?1:-1});
+  var allC=(S.courses||[]).filter(function(x){return courseFor(x,c.id)}).length;
+  h+=secH("Лекарства","meds",allC);
+  if(!allC)h+='<div class="empty">Курсов лекарств не было.</div>';
+  else if(!cs.length)h+='<div class="hint" style="margin:0 6px">Сейчас идёт курс, он выше в «Лекарства сегодня».</div>';
+  cs.slice(0,3).forEach(function(x){h+=courseCard(x,c.id)});
+  var ds=(S.docs||[]).filter(function(d){return(!d.a||urlCache[d.a])&&d.cats.indexOf(c.id)>=0}).sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0});
+  h+=secH("Документы и анализы","docs",ds.length);
+  if(!ds.length)h+='<div class="empty">Документов пока нет.</div>';
+  else{h+='<div class="cat-docs">';ds.slice(0,4).forEach(function(d){h+=docRow(d,c.id)});h+='</div>';if(ds.some(function(d){return d.labs&&d.labs.length}))h+='<button class="care-add" data-act="catind">📈 Все показатели анализов</button>'}
+  h+=secH("Фото","photos",photos(c.id).length)+photoCard(c.id);
+  h+=secH("Расходы","exp")+expCard(c.id);
+  return h;
+}
 /* ---------- навигация ---------- */
 var VIEWS=[["sync","Синхронизация","☁️"],["main","Сводка","🏠"],["care","Прививки и обработки","💉"],["meds","Лекарства","💊"],["docs","Документы","📄"],["photos","Фото","📷"],["exp","Расходы","💸"],["log","Все записи","📋"]];
 function viewName(v,c){if(v==="main")return c?"Карточка кота":"Сводка";for(var i=0;i<VIEWS.length;i++)if(VIEWS[i][0]===v)return VIEWS[i][1];return""}
@@ -1458,7 +1545,7 @@ function render(){
   else{
     var rs=reminders(ui.sel);
     if(c){
-      var meta=[];if(c.sex)meta.push(c.sex);if(c.birth)meta.push("родил"+(c.sex==="кошка"?"ась ":"ся ")+fmt(c.birth));
+      var meta=[];if(c.sex)meta.push(c.sex);if(c.birth)meta.push("родил"+(c.sex==="кошка"?"ась ":"ся ")+fmt(c.birth));if(c.home)meta.push("дома с "+fmt(c.home));
       h+='<div class="hero"><div class="ph" style="'+faceStyle(c)+'">'+face(c)+'</div>'+(readOnly?'':'<button class="ed" data-act="editcat" data-id="'+c.id+'">'+(c.photo?'Изменить':'＋ Фото')+'</button>')+'<div class="cap"><div class="nm">'+esc(c.name)+'</div>'+(meta.length?'<div class="mt">'+esc(meta.join(" · "))+'</div>':'')+'</div></div>';
       if(c.notes)h+='<div class="notes">'+esc(c.notes)+'</div>';
       h+=catTiles(c);
@@ -1468,6 +1555,7 @@ function render(){
       rs.forEach(function(r){h+=remRow(r,false)});
       if(rs.length&&!readOnly)h+='<div class="hint">Нажмите на напоминание, когда сделаете: откроется новая запись с тем же препаратом.</div>';
       h+=weightChart(c);
+      h+=catHistory(c);
       h+='<h2>Праздники</h2>'+celebCard([c]);
     }else h+=dashboard(rs);
   }
@@ -1695,6 +1783,7 @@ document.addEventListener("click",function(ev){
   if(t.dataset.course){var cc=(S.courses||[]).filter(function(x){return x.id===t.dataset.course})[0];if(cc)courseView(cc);return}
   if(t.dataset.doc){var dc=(S.docs||[]).filter(function(x){return x.id===t.dataset.doc})[0];if(dc)docForm(dc);return}
   if(t.dataset.filter){ui.filter=t.dataset.filter;keepUI();render();return}
+  if(t.dataset.act==="catind"){ui.view="docs";ui.dk="ind";keepUI();render();window.scrollTo(0,0);return}
   if(t.dataset.act==="morerem"){ui.more=!ui.more;keepUI();render();return}
   if(t.dataset.act==="allph"){ui.allph=!ui.allph;keepUI();render();return}
   if(t.dataset.ph){var ph=(S.photos||[]).filter(function(x){return x.id===t.dataset.ph})[0];if(ph)photoView(ph);return}
@@ -1709,6 +1798,7 @@ document.addEventListener("click",function(ev){
   if(a==="addphotos")return assets&&addPhotos(t.dataset.id||null);
   if(a==="addcourse")return courseForm(null);
   if(a==="adddoc")return docForm(null);
+  if(a==="newlab")return newLab();
   if(a==="backup"){ui.menu=false;render();return backup()}
   if(a==="restore"){ui.menu=false;render();return restore()}
   if(t.dataset.edit){var e=S.entries.filter(function(x){return x.id===t.dataset.edit})[0];if(e)entryForm(e);return}

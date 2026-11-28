@@ -471,6 +471,38 @@ a.btn{text-decoration:none;display:inline-block}
 .it-d{font-style:normal;font-size:12px;font-weight:600;margin-left:4px;color:var(--muted)}
 .it-d.up{color:var(--grn)}.it-d.dn{color:var(--red)}
 .it-link{border:none;background:none;padding:0;font:inherit;font-size:12.5px;font-weight:600;color:var(--acc);text-align:left}
+.vr-btn,.cal-btn{display:block;width:100%;margin:12px 0 0}
+.hl-card{padding:14px}.hl-add{width:100%}
+.hl-cnt{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;font-size:13px;color:var(--muted)}.hl-cnt span{background:var(--soft);border-radius:10px;padding:4px 8px;color:var(--ink)}
+.hl-r{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;background:none;color:var(--ink);font:inherit;padding:10px 0;border-top:1px solid var(--soft)}
+.hl-r:first-of-type{border-top:0}.hl-r .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.hl-r .t b{font-size:15px;font-weight:600}.hl-r .t span{font-size:13px;color:var(--muted)}.hl-r .t small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hl-e{position:relative;width:40px;height:40px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex:none}.hl-e .mini{position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.85);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:9px;color:#fff;font-weight:700}.hl-e .mini img{width:100%;height:100%;object-fit:cover}
+.hl-ph{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:none}
+.hl-pp{display:flex;align-items:center;gap:8px}.hl-pp #hpv img{width:56px;height:56px;border-radius:14px;object-fit:cover;display:block}
+.cal-l{display:flex;flex-direction:column;gap:6px}
+.cal-r{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--soft);background:rgba(255,255,255,.45);border-radius:16px;padding:10px 12px;color:var(--ink);font:inherit;opacity:.55}
+.cal-r.on{opacity:1}.cal-r .t{display:flex;flex-direction:column;gap:2px}.cal-r .t b{font-size:15px}.cal-r .t span{font-size:13px;color:var(--muted)}
+.cal-ck{width:24px;height:24px;border-radius:8px;border:2px solid var(--muted);display:grid;place-items:center;font-size:13px;color:transparent;flex:none}.cal-r.on .cal-ck{background:var(--acc);border-color:var(--acc);color:#fff}
+.cal-al{flex-wrap:wrap}.cal-al button{flex:1 1 auto;font-size:13px}
+.vrep{color:var(--ink);font-size:14px}.vr-top{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.vr-hd{display:flex;align-items:center;gap:12px}.vr-av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;overflow:hidden;flex:none}.vr-av img{width:100%;height:100%;object-fit:cover}
+.vr-nm{font-size:22px;font-weight:700}.vr-mt{font-size:13px;color:var(--muted)}
+.vrep h4{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:18px 0 6px;font-weight:700}
+.vr-p{margin:4px 0}.vr-no{color:var(--muted)}.vr-sm{font-size:12px;color:var(--muted)}
+.vr-t{width:100%;border-collapse:collapse;font-size:13px}.vr-t th{text-align:left;font-weight:600;color:var(--muted);font-size:11px;text-transform:uppercase;padding:4px 6px 4px 0;border-bottom:1px solid var(--soft)}
+.vr-t td{padding:6px 6px 6px 0;border-bottom:1px solid var(--soft);vertical-align:top}.vr-t small{color:var(--muted)}
+.vr-now{font-style:normal;font-size:11px;background:var(--acc);color:#fff;border-radius:6px;padding:1px 5px}
+.vr-br{height:1px;background:var(--soft);margin:26px 0}.vr-foot{margin-top:18px}
+@media print{
+ body.printing #root,body.printing .bgfx,body.printing .ov:not(.vr-ov){display:none!important}
+ html,body.printing{background:#fff!important}
+ body.printing .vr-ov{position:static!important;background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;display:block!important;animation:none!important}
+ body.printing .vr-ov .modal{max-height:none!important;overflow:visible!important;background:#fff!important;box-shadow:none!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important;padding:0!important;max-width:none!important;transform:none!important;animation:none!important}
+ body.printing .vr-ov .modal:before,body.printing .vr-act{display:none!important}
+ body.printing .vrep,body.printing .vrep *{color:#111!important}
+ body.printing .vr-t td,body.printing .vr-t th{border-color:#ccc!important}
+ body.printing .vr-br{break-after:page;background:none}
+}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.sec-h h2{flex:1}
 .sec-a{border:0;background:none;color:var(--acc);font:inherit;font-size:14px;font-weight:600;padding:6px 4px;cursor:pointer;white-space:nowrap}
 .cat-docs .doc{margin-bottom:8px}
@@ -490,12 +522,13 @@ var TYPES={
   fleas:{l:"От блох и клещей",s:"Блохи/клещи",e:"🛡️",int:30,ph:"Препарат (капли, таблетка, ошейник)"},
   worms:{l:"От глистов",s:"Глисты",e:"💊",int:90,ph:"Препарат"},
   vet:{l:"Ветеринар",e:"🩺",ph:"Клиника, врач, причина"},
+  health:{l:"Самочувствие",e:"🤒"},
   claws:{l:"Когти",e:"✂️",int:21},
   food:{l:"Корм",e:"🍽️",ph:"Что за корм"},
   other:{l:"Заметка",e:"📝",ph:"О чём"},
   expense:{l:"Расход",e:"💸",ph:"Что купили"}
 };
-var ORDER=["weight","vacc","fleas","worms","vet","claws","food","other","expense"];
+var ORDER=["weight","vacc","fleas","worms","vet","health","claws","food","other","expense"];
 var COLORS=["#ff6b3d","#8a6d5a","#555b66","#d4a017","#c2410c","#6b8f5e","#9b5fa8","#2f7fa8"];
 var KEY="cat-journal-v1";
 
@@ -945,6 +978,9 @@ function dashboard(rs){
   if(rs.length>5)h+='<button class="more" data-act="morerem">'+(ui.more?"Свернуть":"Показать все ("+rs.length+")")+'</button>';
   h+='</div>';
   if(rs.length&&!readOnly)h+='<div class="hint">Нажмите на дело, когда сделаете: откроется новая запись с тем же препаратом.</div>';
+  if(rs.length)h+='<button class="btn cal-btn" data-act="cal" data-id="all">📅 Добавить даты в календарь</button>';
+  var hl=healthList("all",14);
+  if(hl.length){h+='<h2>Самочувствие · 2 недели</h2><div class="dcard hl-card">';hl.slice(0,5).forEach(function(e){h+=healthRow(e,S.cats.length>1)});h+='</div>'}
   return h+'</div>';
 }
 
@@ -1465,6 +1501,163 @@ function remRow(r,showCat){
   var T=TYPES[r.type],c=r.cat;
   return'<button class="rem" data-repeat="'+r.last.id+'"><span class="tile">'+T.e+(showCat?'<span class="mini" style="'+faceStyle(c)+'">'+face(c)+'</span>':'')+'</span><div class="t"><b>'+esc(T.l)+(showCat?' · '+esc(c.name):'')+'</b><span>'+fmt(r.due)+(r.last.title?' · '+esc(r.last.title):'')+'</span></div>'+dueBadge(r.days)+'</button>';
 }
+/* ---------- самочувствие ---------- */
+var SYMS=[["vomit","Рвота","🤮"],["noeat","Не ест","🍽️"],["nodrink","Мало пьёт","💧"],["lethargy","Вялый","😴"],["diarr","Понос","💩"],["constip","Запор","🧱"],["litter","Мимо лотка","🚽"],["sneeze","Чихает","🤧"],["cough","Кашляет","😮‍💨"],["eyes","Глаза","👁️"],["itch","Чешется","🐾"],["limp","Хромает","🦵"],["fine","Всё хорошо","😺"],["other","Другое","❓"]];
+function symOf(k){for(var i=0;i<SYMS.length;i++)if(SYMS[i][0]===k)return SYMS[i];return["other","Другое","❓"]}
+function nowHM(){var d=new Date();return("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function healthList(cid,days){var from=days?addDays(today(),-days):"";return S.entries.filter(function(e){return e.type==="health"&&(cid==="all"||e.catId===cid)&&(!from||e.date>=from)}).sort(function(a,b){var x=a.date+(a.time||""),y=b.date+(b.time||"");return x<y?1:x>y?-1:0})}
+function healthText(e){var s=(e.syms||[]).map(function(k){return symOf(k)[1]});if(e.title)s.push(e.title);return s.join(", ")||"Отметка"}
+function healthRow(e,showCat){var c=cat(e.catId),ph=e.ph?(S.photos||[]).filter(function(p){return p.id===e.ph&&urlCache[p.a]})[0]:null;
+  return'<button class="hl-r" data-edit="'+e.id+'"><span class="hl-e">'+((e.syms||[])[0]?symOf(e.syms[0])[2]:"📝")+(showCat&&c?'<span class="mini" style="'+faceStyle(c)+'">'+face(c)+'</span>':'')+'</span><span class="t"><b>'+esc(healthText(e))+'</b><span>'+fmtShort(e.date)+(e.time?' · '+esc(e.time):'')+(showCat&&c?' · '+esc(c.name):'')+'</span>'+(e.note?'<small>'+esc(e.note)+'</small>':'')+'</span>'+(ph?'<img class="hl-ph" src="'+esc(purl(ph))+'" alt="">':'')+'</button>'}
+function healthCounts(list){var m={};list.forEach(function(e){(e.syms||[]).forEach(function(k){if(k!=="fine")m[k]=(m[k]||0)+1})});return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return{k:k,n:m[k]}})}
+function healthSection(c){
+  var all=healthList(c.id),m30=healthList(c.id,30),cn=healthCounts(m30);
+  var h='<div class="dcard hl-card">'+(readOnly?'':'<button class="btn pri hl-add" data-act="addhealth" data-id="'+c.id+'">＋ Отметить самочувствие</button>');
+  if(!all.length)h+='<div class="hint" style="margin:10px 0 0">Если что-то насторожило (рвота, не ест, вялый), отметьте это здесь со временем и фото. На приёме будет видно, когда началось и как часто повторялось.</div>';
+  else{
+    if(cn.length)h+='<div class="hl-cnt">За 30 дней: '+cn.map(function(x){return'<span>'+symOf(x.k)[2]+' '+esc(symOf(x.k)[1])+' × '+x.n+'</span>'}).join("")+'</div>';
+    all.slice(0,ui.allhl?all.length:4).forEach(function(e){h+=healthRow(e,false)});
+    if(all.length>4)h+='<button class="care-add" data-act="allhl">'+(ui.allhl?"Свернуть":"Все отметки ("+all.length+")")+'</button>';
+  }
+  return h+'</div>';
+}
+function healthForm(e,catId){
+  var isNew=!e;
+  e=e||{id:uid(),catId:catId||(ui.sel!=="all"?ui.sel:S.cats[0].id),type:"health",date:today(),time:nowHM(),syms:[],title:"",note:"",next:"",value:"",amount:"",ecat:""};
+  var syms={};(e.syms||[]).forEach(function(k){syms[k]=1});
+  var oldPh=e.ph?(S.photos||[]).filter(function(p){return p.id===e.ph})[0]:null,newBlob=null,dropPh=false;
+  var catChips=S.cats.map(function(k){return'<button class="ty'+(k.id===e.catId?" on":"")+'" data-hc="'+k.id+'"><span class="e"><span class="pcav" style="'+faceStyle(k)+'">'+face(k)+'</span></span>'+esc(k.name)+'</button>'}).join("");
+  var symChips=SYMS.map(function(s){return'<button class="ty'+(syms[s[0]]?" on":"")+'" data-sy2="'+s[0]+'"><span class="e">'+s[2]+'</span>'+esc(s[1])+'</button>'}).join("");
+  openModal('<h3>'+(isNew?"Самочувствие":"Отметка")+'</h3>'+
+    (S.cats.length>1?'<label class="fl" style="margin-top:0">Кто</label><div class="types">'+catChips+'</div>':'')+
+    '<label class="fl">Что заметили</label><div class="types">'+symChips+'</div>'+
+    '<div class="row"><div><label class="fl">Дата</label><input class="in" type="date" id="hd" value="'+esc(e.date)+'"></div><div><label class="fl">Время</label><input class="in" type="time" id="hm" value="'+esc(e.time||"")+'"></div></div>'+
+    '<label class="fl">Подробнее</label><input class="in" id="ht" value="'+esc(e.title)+'" placeholder="Например: шерстью, после еды">'+
+    '<label class="fl">Заметка</label><textarea class="in" id="hn" placeholder="Сколько раз, как себя ведёт, что ел до этого">'+esc(e.note)+'</textarea>'+
+    '<label class="fl">Фото</label><div class="hl-pp"><div id="hpv"></div><button class="btn sm" data-hp>'+(oldPh?"Другое фото":"＋ Фото")+'</button><button class="btn sm danger" data-hpx style="'+(oldPh?"":"display:none")+'">Убрать</button><input type="file" accept="image/*" id="hpf" hidden></div>'+
+    '<div class="hint" id="herr" style="color:var(--red)"></div>'+
+    '<div class="actions">'+(isNew?'':'<button class="btn danger" data-del>Удалить</button>')+'<span class="sp"></span><button class="btn" data-x>Отмена</button><button class="btn pri" data-ok>Сохранить</button></div>',
+  function(m){
+    var cid=e.catId,pv=m.querySelector("#hpv"),pf=m.querySelector("#hpf"),px=m.querySelector("[data-hpx]"),pb=m.querySelector("[data-hp]");
+    function drawPv(){var u=newBlob?URL.createObjectURL(newBlob):(!dropPh&&oldPh&&urlCache[oldPh.a]?urlCache[oldPh.a]:"");pv.innerHTML=u?'<img src="'+esc(u)+'" alt="">':''}
+    drawPv();
+    m.querySelectorAll("[data-hc]").forEach(function(b){b.onclick=function(){cid=b.dataset.hc;m.querySelectorAll("[data-hc]").forEach(function(z){z.classList.toggle("on",z===b)})}});
+    m.querySelectorAll("[data-sy2]").forEach(function(b){b.onclick=function(){var k=b.dataset.sy2;if(syms[k])delete syms[k];else{syms[k]=1;if(k==="fine"){syms={fine:1}}else delete syms.fine}m.querySelectorAll("[data-sy2]").forEach(function(z){z.classList.toggle("on",!!syms[z.dataset.sy2])})}});
+    pb.onclick=function(){pf.click()};
+    pf.onchange=function(){var f=pf.files&&pf.files[0];if(!f)return;shrink(f,function(b){if(b){newBlob=b;dropPh=false;px.style.display="";pb.textContent="Другое фото";drawPv()}else m.querySelector("#herr").textContent="Не получилось открыть фото."});pf.value=""};
+    px.onclick=function(){newBlob=null;dropPh=true;px.style.display="none";pb.textContent="＋ Фото";drawPv()};
+    m.querySelector("[data-x]").onclick=closeModal;
+    var d=m.querySelector("[data-del]");if(d)d.onclick=function(){closeModal();ask("Удалить эту отметку?","Удалить",function(){S.entries=S.entries.filter(function(x){return x.id!==e.id});commit()})};
+    m.querySelector("[data-ok]").onclick=function(){
+      var ks=SYMS.map(function(s){return s[0]}).filter(function(k){return syms[k]}),tt=m.querySelector("#ht").value.trim(),nn=m.querySelector("#hn").value.trim(),dt=m.querySelector("#hd").value;
+      if(!ks.length&&!tt&&!nn){m.querySelector("#herr").textContent="Отметьте, что заметили, или напишите пару слов.";return}
+      if(!dt){m.querySelector("#herr").textContent="Укажите дату.";return}
+      e.catId=cid;e.date=dt;e.time=m.querySelector("#hm").value;e.syms=ks;e.title=tt;e.note=nn;
+      var cap="Самочувствие: "+healthText(e);
+      function fin(){if(isNew){e.created=Date.now();S.entries.push(e)}closeModal();commit()}
+      if(dropPh&&oldPh){S.photos=S.photos.filter(function(p){return p.id!==oldPh.id});try{assets.delete(oldPh.a).catch(function(){})}catch(x){}e.ph="";oldPh=null}
+      if(newBlob){m.querySelector("[data-ok]").disabled=true;assets.upload(newBlob).then(function(r){
+          if(oldPh){S.photos=S.photos.filter(function(p){return p.id!==oldPh.id});try{assets.delete(oldPh.a).catch(function(){})}catch(x){}}
+          var p={id:uid(),a:r.id,u:r.url,d:dt,cats:[cid],cap:cap,t:Date.now()};S.photos=S.photos||[];S.photos.push(p);e.ph=p.id;fin()},
+        function(){m.querySelector("#herr").textContent="Не получилось сохранить фото.";m.querySelector("[data-ok]").disabled=false});return}
+      if(oldPh){oldPh.cap=cap;oldPh.d=dt;oldPh.cats=[cid]}
+      fin();
+    };
+  });
+}
+
+/* ---------- календарь ---------- */
+function icsEsc(s){return String(s||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function icsFold(l){var out=[],cur="",n=0,lim=73;Array.from(l).forEach(function(ch){var c=ch.codePointAt(0),w=c<128?1:c<2048?2:c<65536?3:4;if(n+w>lim){out.push(cur);cur=" ";n=1;lim=74}cur+=ch;n+=w});out.push(cur);return out.join("\r\n")}
+function calGroups(sel){
+  var g={},out=[];
+  reminders(sel).filter(function(r){return r.days>=0}).forEach(function(r){var k=r.type+"|"+r.due;if(!g[k]){g[k]={type:r.type,due:r.due,cats:[],items:[]};out.push(g[k])}g[k].cats.push(r.cat);g[k].items.push(r)});
+  return out;
+}
+var ALARMS=[["d1","Накануне в 10:00","-PT14H"],["d0","В тот же день в 9:00","PT9H"],["d3","За 3 дня в 10:00","-P2DT14H"]];
+function buildIcs(groups,al){
+  var A=ALARMS.filter(function(x){return x[0]===al})[0]||ALARMS[0],st=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Koshachiy zhurnal//RU","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+  groups.forEach(function(g){var T=TYPES[g.type],nm=g.cats.map(function(c){return c.name}).join(" и ");
+    var prep=g.items.map(function(r){return r.last.title}).filter(Boolean)[0]||"";
+    L.push("BEGIN:VEVENT","UID:"+icsEsc("cj-"+g.type+"-"+g.due+"-"+g.cats.map(function(c){return c.id}).join("-"))+"@koshachiy-zhurnal","DTSTAMP:"+st,
+      "DTSTART;VALUE=DATE:"+g.due.replace(/-/g,""),"DTEND;VALUE=DATE:"+addDays(g.due,1).replace(/-/g,""),
+      icsFold("SUMMARY:"+icsEsc(T.e+" "+T.l+" — "+nm)),
+      icsFold("DESCRIPTION:"+icsEsc((prep?"В прошлый раз: "+prep+". ":"")+"Из Кошачьего журнала. Когда сделаете, отметьте в журнале.")),
+      "TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY",icsFold("DESCRIPTION:"+icsEsc(T.l+" — "+nm)),"TRIGGER:"+A[2],"END:VALARM","END:VEVENT")});
+  L.push("END:VCALENDAR");return L.join("\r\n")+"\r\n";
+}
+function calForm(sel){
+  var gs=calGroups(sel),on={},al="d1";
+  if(!gs.length){openModal('<h3>В календарь</h3><p class="hint" style="margin:0">Впереди пока нет запланированных дел. Когда журнал посчитает следующие даты прививок и обработок, их можно будет добавить сюда.</p><div class="actions"><span class="sp"></span><button class="btn pri" data-x>Понятно</button></div>',function(m){m.querySelector("[data-x]").onclick=closeModal});return}
+  gs.forEach(function(g,i){on[i]=1});
+  var rows=gs.map(function(g,i){var T=TYPES[g.type];return'<button class="cal-r on" data-ci="'+i+'"><span class="cal-ck">✓</span><span class="t"><b>'+T.e+' '+esc(T.l)+'</b><span>'+fmt(g.due)+' · '+esc(g.cats.map(function(c){return c.name}).join(" и "))+'</span></span></button>'}).join("");
+  openModal('<h3>Добавить в календарь</h3><p class="hint" style="margin:-8px 0 12px">Даты попадут в Календарь iPhone как события на весь день, с напоминанием. Отметьте, какие нужны.</p>'+
+    '<div class="cal-l">'+rows+'</div><label class="fl">Напомнить</label><div class="seg2 cal-al">'+ALARMS.map(function(a){return'<button data-al="'+a[0]+'" class="'+(a[0]===al?"on":"")+'">'+esc(a[1])+'</button>'}).join("")+'</div>'+
+    '<p class="hint">Телефон покажет список событий, нажмите «Добавить все». Если потом даты поменяются (например, сделали обработку раньше), добавьте заново, а старое событие удалите в календаре.</p><div class="hint" id="calm"></div>'+
+    '<div class="actions"><button class="btn" data-sh>Поделиться файлом</button><span class="sp"></span><button class="btn" data-x>Отмена</button><button class="btn pri" data-ok>Добавить</button></div>',
+  function(m){
+    m.querySelectorAll("[data-ci]").forEach(function(b){b.onclick=function(){var i=b.dataset.ci;if(on[i])delete on[i];else on[i]=1;b.classList.toggle("on",!!on[i])}});
+    m.querySelectorAll("[data-al]").forEach(function(b){b.onclick=function(){al=b.dataset.al;m.querySelectorAll("[data-al]").forEach(function(z){z.classList.toggle("on",z===b)})}});
+    m.querySelector("[data-x]").onclick=closeModal;
+    function make(){var pick=gs.filter(function(g,i){return on[i]});if(!pick.length){m.querySelector("#calm").textContent="Отметьте хотя бы одно дело.";return null}return buildIcs(pick,al)}
+    m.querySelector("[data-ok]").onclick=function(){var txt=make();if(!txt)return;
+      var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+      if(ios){location.href="data:text/calendar;charset=utf-8,"+encodeURIComponent(txt);return}
+      var b=new Blob([txt],{type:"text/calendar"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="koshachiy-zhurnal.ics";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},3000);
+      m.querySelector("#calm").textContent="Файл скачан: откройте его, и календарь предложит добавить события.";
+    };
+    m.querySelector("[data-sh]").onclick=function(){var txt=make();if(!txt)return;shareOrDownload(new Blob([txt],{type:"text/calendar"}),"koshachiy-zhurnal.ics")};
+  });
+}
+
+/* ---------- сводка для ветеринара ---------- */
+function vrTable(head,rows){if(!rows.length)return'';return'<table class="vr-t"><tr>'+head.map(function(x){return'<th>'+x+'</th>'}).join("")+'</tr>'+rows.map(function(r){return'<tr>'+r.map(function(x){return'<td>'+x+'</td>'}).join("")+'</tr>'}).join("")+'</table>'}
+function vetReportHtml(c){
+  var t=today(),h='<div class="vr-cat">';
+  var meta=[];if(c.sex)meta.push(c.sex);if(c.birth)meta.push(age(c.birth)+" (род. "+dmy(c.birth)+")");if(c.home)meta.push("дома с "+dmy(c.home));
+  h+='<div class="vr-hd"><div class="vr-av" style="'+faceStyle(c)+'">'+face(c)+'</div><div><div class="vr-nm">'+esc(c.name)+'</div><div class="vr-mt">'+esc(meta.join(" · "))+'</div></div></div>';
+  if(c.notes)h+='<p class="vr-p">'+esc(c.notes)+'</p>';
+  var w=weights(c);
+  h+='<h4>Вес</h4>';
+  if(!w.length)h+='<p class="vr-p vr-no">Взвешиваний нет.</p>';
+  else{var l=w[w.length-1];h+='<p class="vr-p"><b>'+kg(l.v)+' кг</b> на '+dmy(l.d)+'</p>'+vrTable(["Дата","Вес, кг"],w.slice(-6).reverse().map(function(x){return[dmy(x.d),kg(x.v)]}))}
+  function ent(type,n){return S.entries.filter(function(e){return e.catId===c.id&&e.type===type}).sort(function(a,b){return a.date<b.date?1:-1}).slice(0,n)}
+  var vac=ent("vacc",20);h+='<h4>Прививки</h4>'+(vac.length?vrTable(["Дата","Вакцина","Заметка"],vac.map(function(e){return[dmy(e.date),esc(e.title||"—"),esc(e.note||"")]})):'<p class="vr-p vr-no">Записей нет.</p>');
+  var par=ent("fleas",3).concat(ent("worms",3)).sort(function(a,b){return a.date<b.date?1:-1});
+  h+='<h4>Обработки от паразитов</h4>'+(par.length?vrTable(["Дата","От чего","Препарат"],par.map(function(e){return[dmy(e.date),e.type==="fleas"?"блохи, клещи":"глисты",esc(e.title||"—")]})):'<p class="vr-p vr-no">Записей нет.</p>');
+  var vet=ent("vet",6);if(vet.length)h+='<h4>Приёмы у врача</h4>'+vrTable(["Дата","Клиника, причина","Заметка"],vet.map(function(e){return[dmy(e.date),esc(e.title||"—"),esc(e.note||"")]}));
+  var yr=addDays(t,-365),cs=(S.courses||[]).filter(function(x){return x.cats.indexOf(c.id)>=0&&courseEnd(x)>=yr}).sort(function(a,b){return a.start<b.start?1:-1});
+  if(cs.length)h+='<h4>Лекарства за год</h4>'+vrTable(["Лекарство","Как давали","Даты"],cs.map(function(x){return[esc(x.name)+(courseState(x)==="active"?' <em class="vr-now">сейчас</em>':''),esc((x.dose?x.dose+", ":"")+x.per+" р/день"),dmy(x.start)+" — "+dmy(courseEnd(x))]}));
+  var labs=(S.docs||[]).filter(function(d){return d.labs&&d.labs.length&&d.cats.indexOf(c.id)>=0}).sort(function(a,b){return a.date<b.date?1:-1});
+  if(labs.length){var ld=labs[0],out=ld.labs.filter(function(r){return labFlag(r)});
+    h+='<h4>Последний анализ: '+esc(ld.title||"Анализы")+', '+dmy(ld.date)+'</h4>';
+    h+=out.length?vrTable(["Показатель","Значение","Норма",""],out.map(function(r){var f=labFlag(r);return[esc(r.n||r.c)+(r.c&&r.n?' <small>'+esc(r.c)+'</small>':''),'<b>'+labVal(r)+'</b> '+esc(r.u||""),esc(labRef(r)),f==="hi"?"↑ выше":"↓ ниже"]}))+'<p class="vr-p vr-sm">Остальные '+(ld.labs.length-out.length)+' показателей в пределах нормы бланка.'+(labs.length>1?' Всего анализов в журнале: '+labs.length+'.':'')+'</p>':'<p class="vr-p">Все '+ld.labs.length+' показателей в пределах нормы бланка.</p>';
+  }
+  var hl=healthList(c.id,60);
+  if(hl.length){var cn=healthCounts(hl);h+='<h4>Самочувствие за 60 дней</h4>'+(cn.length?'<p class="vr-p">'+cn.map(function(x){return esc(symOf(x.k)[1])+": "+x.n+" "+plural(x.n,["раз","раза","раз"])}).join(" · ")+'</p>':'')+
+    vrTable(["Когда","Что","Заметка"],hl.slice(0,15).map(function(e){return[dmy(e.date)+(e.time?" "+esc(e.time):""),esc(healthText(e)),esc(e.note||"")]}))}
+  var nx=reminders(c.id).filter(function(r){return r.days>=0});
+  if(nx.length)h+='<h4>Следующие по плану</h4>'+vrTable(["Дата","Что"],nx.map(function(r){return[dmy(r.due),esc(TYPES[r.type].l)]}));
+  return h+'</div>';
+}
+function vetReport(cid){
+  var cs=cid&&cid!=="all"?[cat(cid)].filter(Boolean):S.cats.slice();
+  if(cs.length>1&&!cid){
+    openModal('<h3>Сводка для ветеринара</h3><p class="hint" style="margin:-8px 0 12px">Для кого?</p><div class="types">'+S.cats.map(function(k){return'<button class="ty" data-vc="'+k.id+'"><span class="e"><span class="pcav" style="'+faceStyle(k)+'">'+face(k)+'</span></span>'+esc(k.name)+'</button>'}).join("")+'<button class="ty" data-vc="all"><span class="e">🐾</span>Все</button></div><div class="actions"><span class="sp"></span><button class="btn" data-x>Отмена</button></div>',
+    function(m){m.querySelector("[data-x]").onclick=closeModal;m.querySelectorAll("[data-vc]").forEach(function(b){b.onclick=function(){closeModal();vetReport(b.dataset.vc==="all"?"all":b.dataset.vc)}})});
+    return;
+  }
+  var h='<div class="vrep"><div class="vr-top"><div><b>Кошачий журнал</b> · сводка на '+fmt(today())+'</div></div>'+cs.map(vetReportHtml).join('<div class="vr-br"></div>')+
+    '<p class="vr-p vr-sm vr-foot">Составлено по записям владельца. Отклонения анализов посчитаны по нормам с бланка лаборатории.</p></div>'+
+    '<div class="actions vr-act"><button class="btn" data-pr>🖨 Печать или PDF</button><span class="sp"></span><button class="btn pri" data-x>Закрыть</button></div>';
+  openModal(h,function(m){
+    m.parentNode.classList.add("vr-ov");
+    m.querySelector("[data-x]").onclick=closeModal;
+    m.querySelector("[data-pr]").onclick=function(){document.body.classList.add("printing");setTimeout(function(){try{window.print()}catch(e){}setTimeout(function(){document.body.classList.remove("printing")},500)},50)};
+  });
+}
+
 /* карточка кота: вся история в одном месте */
 function secH(t,view,n){return'<div class="sec-h"><h2>'+t+'</h2>'+(view?'<button class="sec-a" data-view="'+view+'">'+(n?'Все ('+n+')':'Открыть')+' ›</button>':'')+'</div>'}
 function catHistory(c){
@@ -1491,7 +1684,7 @@ function navHtml(c){
   var act=activeCourses(ui.sel).length;
   var h='<nav class="drawer'+(ui.menu?" open":"")+'"><div class="dr-h"><span class="logo">🐾</span><b>Кошачий журнал</b></div>';
   VIEWS.forEach(function(v){if(v[0]==="sync")return;var n=v[0]==="meds"&&act?'<em>'+act+'</em>':'';h+='<button class="dr-i'+(ui.view===v[0]?" on":"")+'" data-view="'+v[0]+'"><span>'+v[2]+'</span>'+esc(v[0]==="main"&&c?"Карточка кота":v[1])+n+'</button>'});
-  h+='<div class="dr-sp"></div><button class="dr-i dr-s'+(ui.view==="sync"?" on":"")+'" data-view="sync"><span>☁️</span>Синхронизация'+(SYN.hh?'<em style="background:var(--grn)">вкл</em>':'')+'</button><button class="dr-i dr-s" data-act="backup"><span>💾</span>Резервная копия</button>'+(readOnly?'':'<button class="dr-i dr-s" data-act="restore"><span>📥</span>Импорт и восстановление</button>')+'</nav><div class="dr-ov'+(ui.menu?" open":"")+'" data-act="menuclose"></div>';
+  h+='<div class="dr-sp"></div><button class="dr-i dr-s'+(ui.view==="sync"?" on":"")+'" data-view="sync"><span>☁️</span>Синхронизация'+(SYN.hh?'<em style="background:var(--grn)">вкл</em>':'')+'</button><button class="dr-i dr-s" data-act="vetrep"><span>🩺</span>Сводка для ветеринара</button><button class="dr-i dr-s" data-act="backup"><span>💾</span>Резервная копия</button>'+(readOnly?'':'<button class="dr-i dr-s" data-act="restore"><span>📥</span>Импорт и восстановление</button>')+'</nav><div class="dr-ov'+(ui.menu?" open":"")+'" data-act="menuclose"></div>';
   return h;
 }
 function fabFor(v){
@@ -1510,7 +1703,7 @@ function entriesList(c){
     var T=TYPES[e.type]||TYPES.other,ec=cat(e.catId),m=pd(e.date).toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
     if(m!==lastM){h+='<div class="month">'+m+'</div>';lastM=m}
     var show=ui.sel==="all"&&ec,isE=e.type==="expense",EC=isE?ecatOf(e.ecat):null;
-    h+='<button class="entry" data-edit="'+e.id+'"><span class="tile">'+(isE?EC[2]:T.e)+(show?'<span class="mini" style="'+faceStyle(ec)+'">'+face(ec)+'</span>':'')+'</span><div class="t"><b>'+(isE?esc(EC[1]):esc(T.l))+'</b>'+(e.title?' <span class="ttl">· '+esc(e.title)+'</span>':'')+'<div class="sub">'+fmtShort(e.date)+(show?' · '+esc(ec.name):'')+(isE&&ui.sel==="all"&&e.catId==="all"?' · общий':'')+(e.next?' · дальше '+fmtShort(e.next):'')+'</div>'+(e.note?'<div class="note">'+esc(e.note)+'</div>':'')+'</div>'+(e.type==="weight"&&e.value?'<span class="val">'+esc(String(e.value).replace(".",","))+' кг</span>':'')+(isE?'<span class="val">'+money(parseFloat(e.amount)||0)+'</span>':'')+'</button>';
+    h+='<button class="entry" data-edit="'+e.id+'"><span class="tile">'+(isE?EC[2]:T.e)+(show?'<span class="mini" style="'+faceStyle(ec)+'">'+face(ec)+'</span>':'')+'</span><div class="t"><b>'+(isE?esc(EC[1]):esc(T.l))+'</b>'+(e.type=="health"?' <span class="ttl">· '+esc(healthText(e))+(e.time?', '+esc(e.time):'')+'</span>':e.title?' <span class="ttl">· '+esc(e.title)+'</span>':'')+'<div class="sub">'+fmtShort(e.date)+(show?' · '+esc(ec.name):'')+(isE&&ui.sel==="all"&&e.catId==="all"?' · общий':'')+(e.next?' · дальше '+fmtShort(e.next):'')+'</div>'+(e.note?'<div class="note">'+esc(e.note)+'</div>':'')+'</div>'+(e.type==="weight"&&e.value?'<span class="val">'+esc(String(e.value).replace(".",","))+' кг</span>':'')+(isE?'<span class="val">'+money(parseFloat(e.amount)||0)+'</span>':'')+'</button>';
   });
   return h;
 }
@@ -1549,11 +1742,14 @@ function render(){
       h+='<div class="hero"><div class="ph" style="'+faceStyle(c)+'">'+face(c)+'</div>'+(readOnly?'':'<button class="ed" data-act="editcat" data-id="'+c.id+'">'+(c.photo?'Изменить':'＋ Фото')+'</button>')+'<div class="cap"><div class="nm">'+esc(c.name)+'</div>'+(meta.length?'<div class="mt">'+esc(meta.join(" · "))+'</div>':'')+'</div></div>';
       if(c.notes)h+='<div class="notes">'+esc(c.notes)+'</div>';
       h+=catTiles(c);
+      h+='<button class="btn vr-btn" data-act="vetrep" data-id="'+c.id+'">🩺 Сводка для ветеринара</button>';
       h+=todayMeds(c.id);
       h+='<h2>Что дальше</h2>';
       if(!rs.length)h+='<div class="empty">Пока нечего напоминать. Запишите прививку, обработку или стрижку когтей, и здесь появится дата следующей.</div>';
       rs.forEach(function(r){h+=remRow(r,false)});
       if(rs.length&&!readOnly)h+='<div class="hint">Нажмите на напоминание, когда сделаете: откроется новая запись с тем же препаратом.</div>';
+      if(rs.some(function(r){return r.days>=0}))h+='<button class="btn cal-btn" data-act="cal" data-id="'+c.id+'">📅 Добавить даты в календарь</button>';
+      h+='<h2>Самочувствие</h2>'+healthSection(c);
       h+=weightChart(c);
       h+=catHistory(c);
       h+='<h2>Праздники</h2>'+celebCard([c]);
@@ -1669,7 +1865,7 @@ function entryForm(e,preset){
       if(!nextTouched)en.value=T.int&&ed.value?addDays(ed.value,T.int):"";
       m.querySelector("#nh").textContent=T.int?"Подставлено через "+dd(T.int)+". Это обычный ориентир, а точный срок зависит от препарата и того, что сказал врач, поэтому дату можно поменять.":"Можно не заполнять. Если врач назначил повторный приём, поставьте дату, и она появится в напоминаниях.";
     }
-    m.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){type=b.dataset.t;m.querySelectorAll("[data-t]").forEach(function(z){z.classList.toggle("on",z===b)});sync()}});
+    m.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){if(b.dataset.t==="health"){var hc=sc&&sc.value!=="all"&&sc.value!=="every"?sc.value:null;closeModal();setTimeout(function(){healthForm(null,hc)},250);return}type=b.dataset.t;m.querySelectorAll("[data-t]").forEach(function(z){z.classList.toggle("on",z===b)});sync()}});
     m.querySelectorAll("[data-ec]").forEach(function(b){b.onclick=function(){ecat=b.dataset.ec;m.querySelectorAll("[data-ec]").forEach(function(z){z.classList.toggle("on",z===b)})}});
     ed.onchange=sync;en.oninput=function(){nextTouched=!!en.value};
     sync();
@@ -1783,6 +1979,9 @@ document.addEventListener("click",function(ev){
   if(t.dataset.course){var cc=(S.courses||[]).filter(function(x){return x.id===t.dataset.course})[0];if(cc)courseView(cc);return}
   if(t.dataset.doc){var dc=(S.docs||[]).filter(function(x){return x.id===t.dataset.doc})[0];if(dc)docForm(dc);return}
   if(t.dataset.filter){ui.filter=t.dataset.filter;keepUI();render();return}
+  if(t.dataset.act==="vetrep"){ui.menu=false;render();return vetReport(t.dataset.id||(ui.sel!=="all"?ui.sel:null))}
+  if(t.dataset.act==="cal")return calForm(t.dataset.id||"all");
+  if(t.dataset.act==="allhl"){ui.allhl=!ui.allhl;keepUI();render();return}
   if(t.dataset.act==="catind"){ui.view="docs";ui.dk="ind";keepUI();render();window.scrollTo(0,0);return}
   if(t.dataset.act==="morerem"){ui.more=!ui.more;keepUI();render();return}
   if(t.dataset.act==="allph"){ui.allph=!ui.allph;keepUI();render();return}
@@ -1799,9 +1998,10 @@ document.addEventListener("click",function(ev){
   if(a==="addcourse")return courseForm(null);
   if(a==="adddoc")return docForm(null);
   if(a==="newlab")return newLab();
+  if(a==="addhealth")return healthForm(null,t.dataset.id);
   if(a==="backup"){ui.menu=false;render();return backup()}
   if(a==="restore"){ui.menu=false;render();return restore()}
-  if(t.dataset.edit){var e=S.entries.filter(function(x){return x.id===t.dataset.edit})[0];if(e)entryForm(e);return}
+  if(t.dataset.edit){var e=S.entries.filter(function(x){return x.id===t.dataset.edit})[0];if(e)(e.type==="health"?healthForm(e):entryForm(e));return}
   if(t.dataset.repeat){var l=S.entries.filter(function(x){return x.id===t.dataset.repeat})[0];if(l)entryForm(null,{catId:l.catId,type:l.type,title:l.title})}
 });
 

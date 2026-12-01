@@ -481,12 +481,16 @@ a.btn{text-decoration:none;display:inline-block}
 .rc-card>.rc-r:first-child,.rc-me+.rc-r{border-top:0}
 .rc-r .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.rc-r .t b{font-size:15px;font-weight:600}.rc-r .rc-s{font-size:13px;color:var(--ink);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc-r small{font-size:12px;color:var(--muted)}
 .rc-me{padding:8px 0 10px}.rc-mf{display:flex;gap:8px}.rc-mf .in{flex:1}
+.add-b{border:0;background:rgba(255,107,61,.11);color:var(--acc);font:inherit;font-weight:600;font-size:14px;border-radius:14px;padding:10px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none}
+.add-b:active{background:rgba(255,107,61,.2)}.add-b.w{display:flex;width:100%}.add-b.sm{font-size:13px;padding:7px 12px;border-radius:12px}
+.care-plus{margin-top:10px}
+.back-b{width:42px;height:42px;border-radius:14px;border:1px solid var(--cb);background:var(--card);box-shadow:var(--sh2);color:var(--ink);font-size:30px;line-height:1;display:grid;place-items:center;padding:0 0 4px;margin-right:10px;flex:none;cursor:pointer}
 .toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;max-width:520px;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateY(20px);opacity:0;z-index:30;display:flex;align-items:center;gap:14px;background:rgba(28,22,36,.92);color:#fff;border-radius:18px;padding:12px 14px 12px 18px;font-size:14px;line-height:1.3;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .25s,transform .25s;pointer-events:none}
 .toast.on{opacity:1;transform:none;pointer-events:auto}
 .toast button{border:0;background:rgba(255,255,255,.16);color:#ffb38f;font:inherit;font-weight:700;border-radius:12px;padding:8px 12px;white-space:nowrap}
-.rem-w{display:flex;align-items:center;gap:8px}.rem-w>.rem,.rem-w>.mini-rem{flex:1;min-width:0}
-.rem-w+.rem-w{border-top:1px solid var(--soft)}.dcard .rem-w>.mini-rem{border-top:0}
-.done-b{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--acc);background:none;color:var(--acc);font-size:15px;font-weight:700;margin-right:2px;display:grid;place-items:center;cursor:pointer}
+.rem-w{position:relative}.rem-w>.rem,.rem-w>.mini-rem{width:100%}.rem-w>.rem{padding-right:48px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:6px;align-items:center}.rem-w>.rem>.badge{grid-column:2;justify-self:start;margin:0}.rem-w>.mini-rem{padding-right:40px}.rem-w>.done-b{position:absolute;right:12px;top:50%;transform:translateY(-50%);margin:0}.rem-w>.mini-rem+.done-b{right:0}
+.dcard .rem-w+.rem-w{border-top:1px solid var(--soft)}.dcard .rem-w>.mini-rem{border-top:0}
+.done-b{flex:none;width:26px;height:26px;min-width:0;min-height:0;padding:0;line-height:1;border-radius:50%;border:1.5px solid rgba(255,107,61,.55);background:none;color:var(--acc);font-size:13px;font-weight:700;margin-right:4px;-webkit-appearance:none;appearance:none;display:grid;place-items:center;cursor:pointer}
 .done-b:active{background:var(--acc);color:#fff}
 .mini-rem .ic .mini.m2{right:auto;left:-4px}
 #wva{margin-top:6px}.wva-r{display:flex;align-items:center;gap:10px;margin-top:8px}.wva-r label{flex:1;font-weight:600}.wva-r .in{width:110px;flex:none}.wva-r .u{color:var(--muted);font-size:14px}
@@ -763,7 +767,7 @@ function expList(catId){return S.entries.filter(function(e){return e.type==="exp
 function prevYM(ym,n){var y=+ym.slice(0,4),m=+ym.slice(5,7)-1-n;while(m<0){m+=12;y--}return y+"-"+(m+1<10?"0":"")+(m+1)}
 function expCard(catId){
   var ex=expList(catId),ym=today().slice(0,7),pym=prevYM(ym,1);
-  var addBtn=readOnly?'':'<button class="btn sm" data-act="addexp"'+(catId?' data-id="'+catId+'"':'')+'>＋ Расход</button>';
+  var addBtn=readOnly?'':'<button class="add-b sm" data-act="addexp"'+(catId?' data-id="'+catId+'"':'')+'>＋ Расход</button>';
   if(!ex.length)return'<div class="dcard"><div class="hint" style="margin:0 0 12px">'+(catId?'Расходов на этого кота пока нет.':'Записывайте покупки: корм, наполнитель, ветеринара. Здесь появится, сколько уходит в месяц и на что.')+'</div>'+addBtn+'</div>';
   var cur=0,prev=0,byCat={},total=0;
   ex.forEach(function(e){var a=parseFloat(e.amount),k=e.date.slice(0,7);total+=a;if(k===ym){cur+=a;byCat[e.ecat||"other"]=(byCat[e.ecat||"other"]||0)+a}if(k===pym)prev+=a});
@@ -1000,7 +1004,7 @@ function dashboard(rs){
 
   B.care=h;h='';
   /* сравнение веса */
-  h+='<h2>Вес</h2>'+(readOnly?'':'<button class="h2-act" data-act="weighall">＋ Взвесить</button>')+'<div class="dcard chart">';
+  h+='<h2>Вес</h2>'+(readOnly?'':'<button class="h2-act add-b sm" data-act="weighall">＋ Взвесить</button>')+'<div class="dcard chart">';
   var ser=S.cats.map(function(c,i){return{c:c,col:serCol(i),pts:weights(c)}}).filter(function(x){return x.pts.length});
   if(!ser.length){h+='<div class="hint" style="margin:0">Взвесьте котов, и здесь появится сравнение.</div></div>'}
   else{
@@ -1068,7 +1072,7 @@ function careView(sel,lim){
       h+='</div>';
       if(lim&&rows.length>lim)h+='<button class="care-add" data-view="care">Ещё '+(rows.length-lim)+' · вся история</button>';
     }
-    if(!readOnly)h+='<button class="care-add" data-act="addcare" data-t="'+k+'">＋ Добавить</button>';
+    if(!readOnly)h+='<button class="add-b w care-plus" data-act="addcare" data-t="'+k+'">＋ Добавить</button>';
     h+='</div>';
   });
   if(sel==="all"&&S.cats.length>1)h+='<div class="hint">Одинаковые записи у разных котов показаны одной строкой. Если нажать на такую строку, откроется запись первого кота: правки делаются для каждого кота отдельно.</div>';
@@ -1112,7 +1116,7 @@ function medsView(sel){
   var act=all.filter(function(c){return courseState(c)!=="done"}).sort(function(a,b){return a.start<b.start?-1:1});
   var done=all.filter(function(c){return courseState(c)==="done"}).sort(function(a,b){return a.start<b.start?1:-1});
   var h='';
-  if(!all.length)return'<div class="empty" style="margin-top:14px">Курсов пока нет. Если врач назначил лекарство на несколько дней, создайте курс: журнал покажет, что дать сегодня, и вы будете отмечать каждый приём.</div>'+(readOnly?'':'<div style="margin-top:12px"><button class="btn pri" data-act="addcourse">＋ Новый курс</button></div>');
+  if(!all.length)return'<div class="empty" style="margin-top:14px">Курсов пока нет. Если врач назначил лекарство на несколько дней, создайте курс: журнал покажет, что дать сегодня, и вы будете отмечать каждый приём.</div>'+(readOnly?'':'<div style="margin-top:12px"><button class="add-b" data-act="addcourse">＋ Новый курс</button></div>');
   h+='<h2>Текущие</h2>';
   if(!act.length)h+='<div class="empty">Сейчас курсов нет.</div>';
   act.forEach(function(c){h+=courseCard(c,sel)});
@@ -1191,7 +1195,7 @@ function indicatorsView(sel){
   var ids=selIds(sel),docs=labDocs(ids).sort(function(a,b){return a.date<b.date?-1:1}),map={},order=[];
   docs.forEach(function(d){d.labs.forEach(function(r){var k=indKey(r);if(!k)return;if(!map[k]){map[k]={k:k,g:r.g||"",n:r.n||r.c,c:r.c,last:{},cnt:0};order.push(k)}var m=map[k];m.cnt++;d.cats.forEach(function(cid){if(ids.indexOf(cid)>=0)m.last[cid]={r:r,d:d.date}})})});
   if(!order.length)return'<div class="empty">Показателей пока нет. Откройте документ с анализами и нажмите «✏️ Показатели».</div>';
-  var h=(readOnly?'':'<button class="btn pri lab-new" data-act="newlab">＋ Ввести анализ</button>')+'<div class="hint" style="margin:0 6px 10px">Последнее значение каждого показателя. Нажмите на строку, чтобы увидеть, как он менялся. Нормы взяты с бланков лаборатории.</div><div class="lt">',g=null;
+  var h=(readOnly?'':'<button class="add-b w lab-new" data-act="newlab">＋ Ввести анализ</button>')+'<div class="hint" style="margin:0 6px 10px">Последнее значение каждого показателя. Нажмите на строку, чтобы увидеть, как он менялся. Нормы взяты с бланков лаборатории.</div><div class="lt">',g=null;
   order.forEach(function(k){var m=map[k];
     if(m.g!==g){g=m.g;if(g)h+='<div class="lt-g">'+esc(g)+'</div>'}
     var cells=Object.keys(m.last).map(function(cid){var x=m.last[cid],c=cat(cid),f=labFlag(x.r);return'<span class="lt-v">'+(ids.length>1&&c?'<span class="cr-av" style="margin-right:4px"><span style="'+faceStyle(c)+'">'+face(c)+'</span></span>':'')+flagHtml(f)+labVal(x.r)+(x.r.u?' <small>'+esc(x.r.u)+'</small>':'')+'</span>'}).join("");
@@ -1289,7 +1293,7 @@ function labEditor(d){
     var prev=labDocs(d.cats).filter(function(x){return x.id!==d.id}).sort(function(a,b){return a.date<b.date?1:-1})[0];
     return'<h3>Показатели</h3><p class="hint" style="margin:-8px 0 12px">Норму пишите как на бланке: «39–145», «≤ 25» или «≥ 2». Значение можно с запятой.</p>'+
       (fresh&&prev?'<button class="btn" data-copy style="width:100%;margin-bottom:10px">Взять список из анализа '+dmy(prev.date)+'</button>':'')+
-      labDatalist()+'<div id="le">'+rows.map(rowHtml).join("")+'</div><button class="btn" data-add style="width:100%;margin-top:8px">＋ Показатель</button>'+
+      labDatalist()+'<div id="le">'+rows.map(rowHtml).join("")+'</div><button class="add-b w" data-add style="margin-top:8px">＋ Показатель</button>'+
       '<div class="actions"><span class="sp"></span><button class="btn" data-x>Отмена</button><button class="btn pri" data-ok>Сохранить</button></div>'}
   openModal(body(),function m0(m){
     function read(){m.querySelectorAll(".le-r").forEach(function(el){var r=rows[+el.dataset.i];el.querySelectorAll("[data-f]").forEach(function(i){r["_"+i.dataset.f]=i.value})})}
@@ -1313,7 +1317,7 @@ function docRow(d,sel){var K=dkind(d.kind),n=(d.labs||[]).length,o=labOut(d);
 function docsView(sel){
   var all=(S.docs||[]).filter(function(d){return(!d.a||urlCache[d.a])&&(sel==="all"||d.cats.indexOf(sel)>=0)});
   var h='';
-  if(!all.length)return'<div class="empty" style="margin-top:14px">Здесь будут анализы, рентген, УЗИ и заключения врачей. Можно добавить PDF или фото документа, отметить, чей он и от какого числа. У анализов можно выписать показатели и смотреть, как они меняются.</div>'+(readOnly?'':'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-act="adddoc">＋ Добавить документ</button><button class="btn" data-act="newlab">＋ Ввести анализ</button></div>');
+  if(!all.length)return'<div class="empty" style="margin-top:14px">Здесь будут анализы, рентген, УЗИ и заключения врачей. Можно добавить PDF или фото документа, отметить, чей он и от какого числа. У анализов можно выписать показатели и смотреть, как они меняются.</div>'+(readOnly?'':'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="add-b" data-act="adddoc">＋ Добавить документ</button><button class="add-b" data-act="newlab">＋ Ввести анализ</button></div>');
   var kinds={},hasLabs=all.some(function(d){return d.labs&&d.labs.length});all.forEach(function(d){kinds[d.kind]=1});
   h+='<div class="filters" style="margin-top:14px"><button class="f'+(!ui.dk||ui.dk==="all"?" on":"")+'" data-dk="all">Все</button>'+(hasLabs?'<button class="f'+(ui.dk==="ind"?" on":"")+'" data-dk="ind">📈 Показатели</button>':'');
   DKINDS.forEach(function(k){if(kinds[k[0]])h+='<button class="f'+(ui.dk===k[0]?" on":"")+'" data-dk="'+k[0]+'">'+k[2]+' '+k[1]+'</button>'});
@@ -1636,15 +1640,16 @@ function relTime(ts){var d=new Date(ts),now=new Date(),m=Math.round((now-d)/6000
   return d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"})+" в "+hm}
 function recentItems(n){
   var R=[];
-  S.entries.forEach(function(e){var ts=e.cr;if(ts)R.push({k:"e",o:e,ts:ts,g:e.type+"|"+(e.title||"")+"|"+e.date})});
-  (S.courses||[]).forEach(function(c){if(c.cr)R.push({k:"c",o:c,ts:c.cr,g:"c|"+c.id})});
-  (S.docs||[]).forEach(function(d){if(d.cr&&(!d.a||urlCache[d.a]))R.push({k:"d",o:d,ts:d.cr,g:"d|"+(d.title||"")+"|"+d.date})});
-  (S.photos||[]).forEach(function(p){if(p.cr&&urlCache[p.a])R.push({k:"p",o:p,ts:p.cr,g:"p|"+(p.cap?p.id:"")})});
-  R.sort(function(a,b){return b.ts-a.ts});
+  S.entries.forEach(function(e){var ts=e.cr||e.created,est=!ts;if(!ts&&e.date)ts=pd(e.date).getTime()+43200000;if(ts)R.push({k:"e",o:e,ts:ts,est:est,g:e.type+"|"+(e.title||"")+"|"+e.date})});
+  (S.courses||[]).forEach(function(c){var ts=c.cr||c.t,est=!ts;if(!ts&&c.start)ts=pd(c.start).getTime()+43200000;if(ts)R.push({k:"c",o:c,ts:ts,est:est,g:"c|"+c.id})});
+  (S.docs||[]).forEach(function(d){var ts=d.cr||d.t;if(ts&&(!d.a||urlCache[d.a]))R.push({k:"d",o:d,ts:ts,g:"d|"+(d.title||"")+"|"+d.date})});
+  (S.photos||[]).forEach(function(p){var ts=p.cr||p.t;if(ts&&urlCache[p.a])R.push({k:"p",o:p,ts:ts,g:"p|"+(p.cap?p.id:"")})});
+  function ed(x){return x.o.date||x.o.start||x.o.d||""}
+  R.sort(function(a,b){var ma=Math.floor(a.ts/60000),mb=Math.floor(b.ts/60000);if(ma!==mb)return mb-ma;var da=ed(a),db=ed(b);if(da!==db)return da<db?1:-1;return b.ts-a.ts});
   var G=[];
   R.forEach(function(x){var last=G[G.length-1];
     if(last&&last.g===x.g&&Math.abs(last.ts-x.ts)<15000&&(last.o.by||"")===(x.o.by||"")){last.items.push(x);return}
-    G.push({k:x.k,g:x.g,ts:x.ts,o:x.o,items:[x]})});
+    G.push({k:x.k,g:x.g,ts:x.ts,est:x.est,o:x.o,items:[x]})});
   return G.slice(0,n||6);
 }
 function recentRow(g){
@@ -1655,12 +1660,12 @@ function recentRow(g){
   else if(g.k==="c"){ic="💊";t="Курс: "+o.name;s=o.cats.map(function(i){return(cat(i)||{}).name}).filter(Boolean).join(" и ")}
   else if(g.k==="d"){var K=dkind(o.kind);ic=K[2];t=(g.items.length>1?g.items.length+" "+plural(g.items.length,["документ","документа","документов"]):(o.title||K[1]));s=K[1]+((o.labs||[]).length?" · "+o.labs.length+" "+plural(o.labs.length,["показатель","показателя","показателей"]):"")}
   else{ic='<img src="'+esc(purl(o))+'" alt="">';t=g.items.length>1?g.items.length+" фото":(o.cap||"Фото");s=(o.cats||[]).map(function(i){return(cat(i)||{}).name}).filter(Boolean).join(" и ")}
-  return'<button class="rc-r" data-rk="'+g.k+'|'+o.id+'"><span class="sr-i">'+ic+'</span><span class="t"><b>'+esc(t)+'</b>'+(s?'<span class="rc-s">'+esc(s)+'</span>':'')+'<small>'+by+esc(relTime(g.ts))+'</small></span></button>';
+  return'<button class="rc-r" data-rk="'+g.k+'|'+o.id+'"><span class="sr-i">'+ic+'</span><span class="t"><b>'+esc(t)+'</b>'+(s?'<span class="rc-s">'+esc(s)+'</span>':'')+'<small>'+by+esc(g.est?(g.k==="c"?"с "+fmtShort(o.start):fmtShort(o.date)):relTime(g.ts))+'</small></span></button>';
 }
 function recentBlock(){
   var G=recentItems(ui.allrc?15:5),me=meName(),h='<h2>Последние записи</h2><div class="dcard rc-card">';
   if(!me&&!readOnly)h+='<div class="rc-me"><div class="hint" style="margin:0 0 8px">Как подписывать ваши записи на этом телефоне? Так будет видно, кто что внёс.</div><div class="rc-mf"><input class="in" id="mename" placeholder="Например, Дарина" maxlength="20"><button class="btn sm pri" data-act="setme">OK</button></div></div>';
-  if(!G.length)h+='<div class="hint" style="margin:0">Здесь появятся новые записи, отметки, документы и фото с обоих телефонов.</div>';
+  if(!G.length)h+='<div class="hint" style="margin:0">Здесь появятся последние записи, отметки, документы и фото.</div>';
   G.forEach(function(g){h+=recentRow(g)});
   if(G.length>=5)h+='<button class="more" data-act="allrc">'+(ui.allrc?"Свернуть":"Показать больше")+'</button>';
   return h+'</div>';
@@ -1671,6 +1676,22 @@ function openItem(k,id){
   else if(k==="d"){var d=(S.docs||[]).filter(function(x){return x.id===id})[0];if(d)docForm(d)}
   else if(k==="p"){var p=(S.photos||[]).filter(function(x){return x.id===id})[0];if(p)photoView(p)}
 }
+
+/* ---------- навигация «назад» ---------- */
+var NAV=[],HN=0;
+function navGo(patch){
+  NAV.push({view:ui.view,sel:ui.sel,dk:ui.dk,y:window.scrollY});if(NAV.length>30)NAV.shift();
+  try{history.pushState({cj:1},"");HN++}catch(e){}
+  for(var k in patch)ui[k]=patch[k];ui.menu=false;keepUI();render();window.scrollTo(0,0);
+}
+function navRestore(){var st=NAV.pop();if(!st)return;ui.view=st.view;ui.sel=st.sel;ui.dk=st.dk;ui.menu=false;keepUI();render();setTimeout(function(){window.scrollTo(0,st.y||0)},0)}
+function navBack(){if(HN>0){history.back()}else navRestore()}
+window.addEventListener("popstate",function(){
+  if(HN>0)HN--;
+  if(modalOpen){closeModal();try{history.pushState({cj:1},"");HN++}catch(e){}return}
+  if(ui.menu){ui.menu=false;render();try{history.pushState({cj:1},"");HN++}catch(e){}return}
+  navRestore();
+});
 
 /* ---------- настройка сводки ---------- */
 var DBLK=[["sum","🗓 Сводка дня"],["recent","🕘 Последние записи"],["meds","💊 Лекарства сегодня"],["celeb","🎂 Праздники"],["care","📋 Сроки ухода"],["weight","⚖️ Вес"],["next","📅 Ближайшие дела"],["health","🤒 Самочувствие"]];
@@ -1706,7 +1727,7 @@ function healthRow(e,showCat){var c=cat(e.catId),ph=e.ph?(S.photos||[]).filter(f
 function healthCounts(list){var m={};list.forEach(function(e){(e.syms||[]).forEach(function(k){if(k!=="fine")m[k]=(m[k]||0)+1})});return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return{k:k,n:m[k]}})}
 function healthSection(c){
   var all=healthList(c.id),m30=healthList(c.id,30),cn=healthCounts(m30);
-  var h='<div class="dcard hl-card">'+(readOnly?'':'<button class="btn pri hl-add" data-act="addhealth" data-id="'+c.id+'">＋ Отметить самочувствие</button>');
+  var h='<div class="dcard hl-card">'+(readOnly?'':'<button class="add-b w" data-act="addhealth" data-id="'+c.id+'">＋ Отметить самочувствие</button>');
   if(!all.length)h+='<div class="hint" style="margin:10px 0 0">Если что-то насторожило (рвота, не ест, вялый), отметьте это здесь со временем и фото. На приёме будет видно, когда началось и как часто повторялось.</div>';
   else{
     if(cn.length)h+='<div class="hl-cnt">За 30 дней: '+cn.map(function(x){return'<span>'+symOf(x.k)[2]+' '+esc(symOf(x.k)[1])+' × '+x.n+'</span>'}).join("")+'</div>';
@@ -1907,7 +1928,7 @@ function render(){
   var c=ui.sel==="all"?null:cat(ui.sel);
   var h='';
   if(S.cats.length)h+=navHtml(c);
-  h+='<div class="page"><div class="top"><div class="in-w">'+(S.cats.length?'<button class="menu-b" data-act="menu" aria-label="Меню"><i></i><i></i><i></i></button>':'<span class="logo">🐾</span>')+'<h1>'+esc(S.cats.length?viewName(ui.view,c):"Кошачий журнал")+'</h1><div class="status" id="status"></div>'+(S.cats.length?'<button class="srch-b" data-act="search" aria-label="Поиск">⌕</button>':'')+'</div></div><div class="wrap">';
+  h+='<div class="page"><div class="top"><div class="in-w">'+(S.cats.length?'<button class="menu-b" data-act="menu" aria-label="Меню"><i></i><i></i><i></i></button>':'<span class="logo">🐾</span>')+(NAV.length?'<button class="back-b" data-act="back" aria-label="Назад">‹</button>':'')+'<h1>'+esc(S.cats.length?viewName(ui.view,c):"Кошачий журнал")+'</h1><div class="status" id="status"></div>'+(S.cats.length?'<button class="srch-b" data-act="search" aria-label="Поиск">⌕</button>':'')+'</div></div><div class="wrap">';
   if(readOnly)h+='<div class="ro">Вы смотрите журнал без права изменять его.</div>';
   if(!S.cats.length&&ui.view==="sync"){
     h+=syncView()+'<div class="actions"><button class="btn" data-view="main">← Назад</button></div></div></div>';
@@ -2168,8 +2189,9 @@ function restore(){
 document.addEventListener("click",function(ev){
   var t=ev.target.closest("[data-rk],[data-done],[data-sel],[data-view],[data-filter],[data-act],[data-edit],[data-repeat],[data-ph],[data-mark],[data-course],[data-doc],[data-dk],[data-wr],[data-sy],[data-ind]");
   if(!t||t.closest(".modal"))return;
-  if(t.dataset.sel){ui.sel=t.dataset.sel;keepUI();render();window.scrollTo(0,0);return}
-  if(t.dataset.view){ui.view=t.dataset.view;ui.menu=false;keepUI();render();window.scrollTo(0,0);return}
+  if(t.dataset.sel){if(t.dataset.sel!==ui.sel)navGo({sel:t.dataset.sel});return}
+  if(t.dataset.view){if(t.dataset.view!==ui.view)navGo({view:t.dataset.view});else{ui.menu=false;render()}return}
+  if(t.dataset.act==="back")return navBack();
   if(t.dataset.act==="menu"){ui.menu=true;render();return}
   if(t.dataset.act==="menuclose"){ui.menu=false;render();return}
   if(t.dataset.ind){indHistory(t.dataset.ind,ui.sel);return}
@@ -2189,7 +2211,7 @@ document.addEventListener("click",function(ev){
   if(t.dataset.act==="setme"){var mn=document.getElementById("mename");if(mn&&mn.value.trim()){setMe(mn.value.trim());render()}else if(mn)mn.focus();return}
   if(t.dataset.act==="dashcfg")return dashSettings();
   if(t.dataset.act==="allhl"){ui.allhl=!ui.allhl;keepUI();render();return}
-  if(t.dataset.act==="catind"){ui.view="docs";ui.dk="ind";keepUI();render();window.scrollTo(0,0);return}
+  if(t.dataset.act==="catind")return navGo({view:"docs",dk:"ind"});
   if(t.dataset.act==="allexp"){ui.allexp=!ui.allexp;keepUI();render();return}
   if(t.dataset.act==="morerem"){ui.more=!ui.more;keepUI();render();return}
   if(t.dataset.act==="allph"){ui.allph=!ui.allph;keepUI();render();return}
